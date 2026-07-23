@@ -1,4 +1,5 @@
 import { global } from "./Global";
+import {expect} from '@playwright/test'
 
 export class general extends global{
 
@@ -51,21 +52,24 @@ export class general extends global{
     }
 
     async deleteemp(){
-        //await this.page.waitForTimeout(6000);
+
+        this.page.on('dialog', async dialog => {
+        console.log(dialog.message());
+        await this.page.waitForTimeout(3000);
+        await dialog.accept();
+        });
         const frame = this.page.frameLocator(this.frame_addemp);
         await frame.locator(this.dropdown_searchby).selectOption('Emp. First Name');
-        //await this.page.waitForTimeout(4000);
         await frame.locator(this.text_search).click();
         await frame.locator(this.text_search).fill(this.emp_name);
-        //await this.page.waitForTimeout(4000);
         await frame.locator(this.button_search).click();
         await this.page.waitForTimeout(4000);
-        await frame.locator(this.checkbox_select).check();
+        await frame.locator(this.checkbox_select).first().check();
+        //await frame.locator(this.checkbox_select).nth(0).check();
         await this.page.waitForTimeout(4000);
         await frame.locator(this.button_delete).click();
-        const msg = await frame.locator(this.label_delete).innerText();
-        console.log(msg);
-
+        await expect(frame.locator(this.label_delete)).toHaveText("Successfully Deleted");
+        console.log("employee deleted....")
     }
 
     async logout(){

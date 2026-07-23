@@ -35,7 +35,7 @@ export class global{
     public dropdown_searchfname : string = "//option[text()='Emp. First Name']"
     public text_search : string = "//input[@name='loc_name']"
     public button_search : string = "//input[@value='Search']"
-    public checkbox_select : string = "//input[@name='chkLocID[]']"
+    public checkbox_select : string = "//input[@name='chkLocID[]']" //allCheck
 
     
     public button_delete : string = "//input[@value='Delete']"
